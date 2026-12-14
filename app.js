@@ -3,11 +3,11 @@ const steps=[
 {title:'製品と部品を考える',goal:'困りごとと、入力・判断・出力を結びつける。',tasks:['「○○を感知したら、○○する」と中心の働きを一文にする。','デバイスガイドから、入力に使うセンサと出力に使う部品を選び、理由を書く。内蔵センサやLEDでもOK。','人・置く場所・大きさ・電源・使い方がわかる図を描く。手描きでもAIでも、実際の案と合っているか確かめる。'],output:'製品の使用場面の図、部品名と数、選んだ理由。',help:'一覧にない機材は用意されません。代わりの方法はGemに相談し、先生に確認しよう。',link:'https://playa2021git.github.io/reinvent-device-guide/',label:'使えるデバイスを見る'},
 {
   title:'つくって、動かす',
-  goal:'再発明のプログラムは、主に<a href="https://playa2021git.github.io/block2script/" target="_blank" rel="noopener">Block2Script ↗</a>で開発します。',
+  goal:'再発明のプログラムは、主に<a href="https://playa2021git.github.io/block2script-v2/" target="_blank" rel="noopener">Block2Script V2 ↗</a>で開発します。',
   tasks:[
     '<a href="https://playa2021git.github.io/block2script-prompt-builder/" target="_blank" rel="noopener">プロンプトメーカー ↗</a>を開き、「何を作りたい？」から、作品の目的・部品・動く条件を入力し、「指示文をつくる」→「指示文をコピー」を押す。',
     '<a href="https://gemini.google.com/gem/1mhp96TwFjUHCl3A1Huhec0TExXFE9I1P?usp=sharing" target="_blank" rel="noopener">コード生成Gem ↗</a>に指示文を貼り、生成されたBlock2Script用のコードをコピーする。',
-    '<a href="https://playa2021git.github.io/block2script/" target="_blank" rel="noopener">Block2Script ↗</a>にコードを貼り、「検証」→「Scratchへ反映」の順に押す。デバイスガイドに沿って機材を接続し、緑の旗で実行する。',
+    '<a href="https://playa2021git.github.io/block2script-v2/" target="_blank" rel="noopener">Block2Script V2 ↗</a>にコードを貼り、「検証」→「Scratchへ反映」の順に押す。デバイスガイドに沿って機材を接続し、緑の旗で実行する。',
     'センサの値、出力する部品の動き、両方をつなぐ条件の順に確かめる。Teachable Machineを使う場合は、Classごとに意図した出力になるか試す。',
     '反映した作品に名前を付け、.sb3で保存する。学習モデルを公開するときは先生に確認し、モデルURLを指定の場所に記録する。'
   ],
