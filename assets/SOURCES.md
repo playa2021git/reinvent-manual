@@ -11,3 +11,7 @@
 
 ## 制作場面・完成イメージ
 ChatGPT Imageで生成。配線図や実際に動作した証拠を示すものではありません。
+
+## V3 表紙と操作例
+- board.svg、plan.svg、tools.svg、favicon.svg はこのマニュアル用に作図したSVG。表紙の基板はイメージです。
+- guide-block2script.jpg は Block2Script V3 で表示と基板音楽のプログラムをブロックに反映した画面です。

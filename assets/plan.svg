@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 530" fill="none" stroke="#75f3eb">
+<g transform="translate(360 269)">
+<circle r="249" stroke-opacity=".42" stroke-dasharray="5 9"/><circle r="227" stroke-width="2" stroke-opacity=".25"/>
+<circle r="238" stroke-opacity=".49" stroke-dasharray="1 19" stroke-width="7"/>
+<circle r="210" stroke-opacity=".5" fill="#26dabf" fill-opacity=".16"/>
+<ellipse rx="348" ry="128" transform="rotate(-27)" stroke-opacity=".65" stroke-dasharray="7 6"/>
+<path d="M-360 0H360M0-268V270" stroke-opacity=".42" stroke-dasharray="14 6 2 6"/>
+<path d="M-331-30h57l38-38h39M-331-42h48l40-40h42M408 75H310l-29 29H197M409 86H316l-30 30H199" stroke-opacity=".6" stroke-width="2"/>
+<circle cx="-331" cy="-30" r="4"/><circle cx="-331" cy="-42" r="4"/>
+<circle r="7" cx="221" cy="-115" fill="#66eedf"/><circle r="6" cx="-207" cy="139" fill="#66eedf"/>
+</g></svg>
