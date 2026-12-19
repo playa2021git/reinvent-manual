@@ -16,7 +16,7 @@
   const pages = [cover.querySelector('.cover-copy')];
   const plates = [landscape.firstElementChild];
   const labels = ['表紙', ...cards.map(card => card.querySelector('h3').textContent)];
-  let active = 0, timer, frame, pointer = 0, paused = false;
+  let active = 0, timer, frame, paused = false;
   try { paused = localStorage.getItem('reinvent-motion') === 'off'; } catch {}
 
   const pad = n => String(n).padStart(2,'0');
@@ -54,12 +54,6 @@
   // Keep a stable accessible name even when the opening heading is hidden.
   cover.setAttribute('aria-label', '再発明プロジェクトの紹介');
   cover.removeAttribute('aria-labelledby');
-  for (let i = 0; i < 24; i++) {
-    const particle = document.createElement('i');
-    particle.style.cssText = 'left:' + (i*37%100) + '%;top:' + (i*53%98) +
-      '%;animation-delay:-' + (i*.37) + 's;width:' + (i%5 === 0 ? 15 : 5) + 'px';
-    cover.querySelector('.parts').append(particle);
-  }
   function select(n) {
     const focusInside = pages[active].contains(document.activeElement);
     plates[active].classList.remove('current');
@@ -67,10 +61,10 @@
     buttons[active].removeAttribute('aria-current');
     active = n;
     plates[n].classList.add('current');
+    plates[0].setAttribute('aria-hidden', String(n !== 0));
     pages[n].hidden = false;
     buttons[n].setAttribute('aria-current','step');
     cover.classList.toggle('in-step', n > 0);
-    cover.classList.toggle('even', n%2 === 0);
     back.disabled = !n;
     action(forward, n === cards.length ? '手順一覧へ' : '次の場面へ', n === cards.length ? '↓' : '→');
     if (focusInside) buttons[n].focus({preventScroll:true});
@@ -123,12 +117,6 @@
     if (root.classList.contains('still')) return;
     if (rect.bottom > 0) {
       const turn = Math.sin((phase - n) * Math.PI);
-      const lift = 22 * Math.abs(turn);
-      for (const [key, speed] of [['far',1],['mid',1.8],['near',2.8]]) {
-        cover.style.setProperty('--'+key, (lift * speed)+'px');
-        cover.style.setProperty('--'+key+'X', (pointer * speed * 9 + turn * speed * 12)+'px');
-      }
-      cover.style.setProperty('--bank', (turn * 29 + pointer * 9)+'deg');
       cover.style.setProperty('--zoom', 1.01 + Math.abs(turn) * .095);
     }
     const box = photo.getBoundingClientRect();
@@ -161,12 +149,6 @@
     try { localStorage.setItem('reinvent-motion',paused ? 'off' : 'on'); } catch {}
     setMotion();
   });
-  cover.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
-    pointer = e.clientX / innerWidth * 2 - 1;
-    queue();
-  });
-  cover.addEventListener('pointerleave', () => { pointer = 0; queue(); });
   window.addEventListener('scroll',queue,{passive:true});
   window.addEventListener('resize',queue);
   reduce.addEventListener('change',setMotion);

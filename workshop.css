@@ -19,19 +19,38 @@ header .jump summary { border-radius:24px }
 .journey.travel { height:calc(var(--stage) + 390svh) }
 .cover {
   position:sticky; top:var(--bar); min-height:0; height:var(--stage);
-  display:flex; align-items:center; padding:0 6.5% 6vh; background:#064da6;
+  display:flex; align-items:center; padding:0 6.5% 6vh; background:#08202b;
 }
-.landscape,.landscape img,.landscape::after { position:absolute; inset:0; width:100%; height:100% }
+.landscape,.landscape > img,.landscape::after { position:absolute; inset:0; width:100%; height:100% }
 .landscape { z-index:-1 }
-.landscape img {
+.landscape > * {
   opacity:0; object-fit:cover; object-position:60% 46%;
   transform:scale(1.13); transition:opacity .65s,transform 1.15s cubic-bezier(.19,.8,.31,1)
 }
-.landscape .current { opacity:1; transform:scale(var(--zoom,1.01)) }
-.landscape::after {
-  content:""; background:linear-gradient(0deg,#031c4f99,transparent 21%),
-    linear-gradient(90deg,#01255d9c,#002e724d 47%,transparent 70%);
+.landscape .current { opacity:1; transform:scale(var(--zoom,1)) }
+/* Frame the bench and its light paths together so they stay registered at every size. */
+.model {
+  position:absolute; width:max(100%,calc(var(--stage) * 1.777)); aspect-ratio:1672/941;
+  left:77%; top:48%; translate:-77% -48%; transform-origin:69% 55%;
 }
+.model img,.model svg { position:absolute; inset:0; width:100%; height:100% }
+.model path { stroke:#fff9c7; stroke-width:5; filter:drop-shadow(0 0 6px #ffc318); stroke-dasharray:9 105 }
+.model.current path { animation:signal 4s ease-in-out infinite }
+.model path:nth-child(2) { animation-delay:1s }
+.model path:nth-child(3) { animation-delay:2s }
+.model path:nth-child(4) { animation-delay:3s }
+@keyframes signal {
+  0% { stroke-dashoffset:10; opacity:0 }
+  10%,38% { opacity:1 }
+  52%,100% { stroke-dashoffset:-101; opacity:0 }
+}
+.still .model svg { display:none }
+.landscape::after {
+  content:""; background:linear-gradient(0deg,#04171edb,transparent 17%),
+    linear-gradient(90deg,#031d28d9,#07252d88 33%,transparent 54%);
+}
+.cover:not(.in-step) .course span { background:#ffdf79; box-shadow:0 0 12px #ffcf55 }
+
 .in-step .landscape::after {
   background:linear-gradient(0deg,#061736bc,transparent 30%),
     linear-gradient(90deg,#021439f7 0%,#032555d9 34%,#00205345 65%,transparent)
@@ -62,50 +81,8 @@ header .jump summary { border-radius:24px }
   box-shadow:0 5px 22px #07214342; transition:transform .2s,background .2s
 }
 .cover .launch :is(button,a:first-child):hover { transform:translateY(-3px); background:#fff }
-.launch a+a { text-shadow:0 1px 6px #002769,0 2px 16px #001733 }
+.cover h1+p, .launch a+a { text-shadow:0 1px 6px #02151e,0 2px 14px #02151e }
 
-/* Both wings hinge independently behind the board. */
-.blueprint {
-  position:absolute; width:min(49vw,83svh); height:auto; aspect-ratio:1.32;
-  top:44%; right:26%; transform:translate(50%,-50%); margin:0;
-  transition:top .85s, right .85s, width .85s;
-}
-.blueprint .plan,.blueprint .parts,.blueprint .pcb,.glider { position:absolute; inset:0 }
-.plan { background:radial-gradient(ellipse closest-side,#f8ffffb3,#70fff949 60%,transparent) }
-.pcb { filter:drop-shadow(0 12px 12px #01225850); perspective:900px }
-.glider { animation:hovering 4.5s ease-in-out infinite }
-.blueprint .glider img { transform:scale(.84) rotate(4deg); z-index:1 }
-.wing {
-  position:absolute; width:37%; aspect-ratio:260/330; left:62%; top:10%;
-  background:url(assets/wing.svg) center/contain no-repeat; transform-origin:0 60%;
-  animation:flap 1.55s ease-in-out infinite;
-}
-.port { left:38%; scale:-1 1 }
-@keyframes flap {
-  0%,100% { transform:rotateY(-10deg) rotate(-6deg) }
-  40% { transform:rotateY(43deg) rotate(7deg) }
-  72% { transform:rotateY(-21deg) rotate(-3deg) }
-}
-@keyframes hovering {
-  0%,100% { transform:translateY(-2%) rotateY(var(--bank,0deg)) rotate(-3deg) }
-  48% { transform:translateY(2%) rotateY(calc(var(--bank,0deg) - 8deg)) rotate(4deg) }
-}
-.parts i {
-  position:absolute; aspect-ratio:1; background:white; border-radius:50%;
-  animation:firefly 4s both infinite ease-in-out; box-shadow:0 0 10px #3fffff;
-}
-.parts i:nth-child(5n+1) {
-  clip-path:polygon(50% 0,60% 38%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 38%);
-  background:#fffb97
-}
-@keyframes firefly {
-  0% { opacity:0; transform:translate(20px,64px) scale(.2) }
-  40% { opacity:1 }
-  100% { opacity:0; transform:translate(-34px,-46px) scale(1.6) }
-}
-.in-step .blueprint { width:min(21vw,34svh); right:14%; top:65% }
-.in-step.even .blueprint { top:22%; right:49% }
-.in-step .glider img { transform:scale(.72) }
 .tour:not([hidden]),.stops { display:flex; align-items:center }
 .tour {
   position:absolute; z-index:2; bottom:4.5%; left:6.5%; right:6.5%; gap:12px;
@@ -129,7 +106,6 @@ header .jump summary { border-radius:24px }
 @media(max-width:950px) {
   .cover { padding-inline:4% }
   .cover h1 { font-size:5.5vw }
-  .blueprint { right:25%; width:47vw }
   .tour { left:4%; right:4% }
 }
 @media(max-width:760px) {
@@ -145,13 +121,12 @@ header .jump summary { border-radius:24px }
   .course { font-size:12px }
   .cover .launch { margin-top:15px; gap:14px }
   .cover .launch :is(button,a:first-child) { min-height:46px; padding:6px 16px; gap:10px; font-size:15px }
-  .blueprint { width:min(94vw,56svh); top:23%; right:50% }
-  .in-step .blueprint,.in-step.even .blueprint { width:min(40vw,21svh); right:21%; top:40% }
-  .in-step.even .blueprint { right:78% }
-  .landscape img { object-position:68% center }
-  .in-step .landscape img { height:66%; object-position:center 36% }
+  .model {
+    width:max(100%,calc(var(--stage) * .97)); left:89%; top:0; translate:-89% 0;
+  }
+  .in-step .landscape > img { height:66%; object-position:center 36% }
   .landscape::after,.in-step .landscape::after {
-    background:linear-gradient(0deg,#021334 1%,#032455bc 35%,transparent 63%)
+    background:linear-gradient(0deg,#061c27 45%,#061c27d9 49%,transparent 56%)
   }
   .in-step .landscape { background:#031b3d }
   .in-step .landscape::after { background:linear-gradient(0deg,#031b3d 35%,transparent 65%) }
@@ -160,6 +135,12 @@ header .jump summary { border-radius:24px }
   .stops { gap:0; padding:2px }
   .stops button { width:clamp(25px,7.8vw,34px); height:32px; font-size:12px }
   .tour a { position:absolute; right:4%; bottom:calc(var(--stage) - 78px); padding:4px 12px; font-size:12px }
+}
+@media(min-width:761px) and (max-aspect-ratio: 9/10) {
+  .cover:not(.in-step) { align-items:end; padding:0 7% 12svh }
+  .model { width:max(100%,var(--stage)); top:0; translate:-77% 0 }
+  .cover:not(.in-step) .landscape::after { background:linear-gradient(0deg,#061c27 44%,transparent 55%) }
+  .cover h1 { font-size:min(6.5vw,5.1svh) }
 }
 @media(max-width:380px) {
   header { gap:5px }
@@ -177,27 +158,14 @@ header .jump summary { border-radius:24px }
 .still { scroll-behavior:auto }
 .still *,.still *::before,.still *::after { animation:none!important; transition:none!important }
 .still .reveal { opacity:1; transform:none }
-.still .parts { opacity:.75 }
-.still .pcb,.still .parts,.still .plan { transform:none }
 
-/* A view of the same shore after dark for the experiments and closing scene. */
-#usb,#finish,.experiment {
-  isolation:isolate; position:relative; overflow:hidden; color:#fff;
-  background:#041233 url(assets/night.webp) center 68%/cover no-repeat;
-}
-#usb::before,#finish::before {
-  content:""; position:absolute; inset:0; z-index:-1;
-  background:linear-gradient(#00153344 30%,#001538c2 80%,#00153899);
-}
-#usb::after,#finish::after {
-  content:""; position:absolute; z-index:-1; width:19vw; height:2px; right:0; top:0;
-  background:linear-gradient(90deg,white,transparent); border-radius:100%;
-  animation:comet 7s linear infinite; transform:rotate(-23deg)
-}
-@keyframes comet {
-  0% { opacity:0; transform:translate(16vw,-2vw) rotate(-23deg) }
-  2% { opacity:1 }
-  22%,100% { opacity:0; transform:translate(-70vw,34vw) rotate(-23deg) }
+/* Drafting grid behind the USB connection and sensor experiments. */
+#usb,.experiment {
+  color:white; background-color:#062434;
+  background-image:linear-gradient(#71ddd510 1px,transparent 1px),
+    linear-gradient(90deg,#71ddd510 1px,transparent 1px),
+    radial-gradient(ellipse at 75% 40%,#105069,transparent 65%);
+  background-size:28px 28px,28px 28px,cover;
 }
 #usb details { background:#061b42bd; border:1px solid #45649a; padding:10px 20px; border-radius:14px }
 #usb details p { color:#e7f8ff }
@@ -209,22 +177,15 @@ header .jump summary { border-radius:24px }
 #evaluation .eval-grid article { border-color:#628bb7; background:#062253 }
 #evaluation article.top-eval { background:#a3f7de; color:var(--night) }
 #evaluation .eval-foot,#evaluation article:not(.top-eval) :is(small,p) { color:#d9ebff }
-#finish { padding-bottom:clamp(104px,14vw,220px); background-position:center bottom }
-#finish::before { background:linear-gradient(90deg,#02102c82,transparent) }
+#finish {
+  color:white; background:linear-gradient(90deg,#051d29f7,#062635bf 50%,#05192266),
+    url(assets/workshop.webp) center 58%/cover;
+}
 #finish p { color:#f2f8ff; text-shadow:0 2px 6px #00143a }
 .checklist { background:#fcfdff; color:#0c2547; border-radius:22px; padding:clamp(16px,2.5vw,42px) }
 .checklist button { font-size:14px; text-decoration:underline }
 .checklist input:checked+span { color:#546372 }
 .complete .completion { background:#005069 }
-.complete .flight span { animation:takeoff 1.55s .45s both ease-out }
-@keyframes takeoff {
-  0% { transform:translate(-50%,-50%) rotate(45deg) }
-  20% { transform:translate(-50%,-50%) rotate(-16deg) }
-  55% { transform:translate(12vw,-45vh) rotate(-25deg) }
-  56%,65% { opacity:0 }
-  66% { transform:translate(-50%,-50%) scale(.2); opacity:0 }
-  100% { transform:translate(-50%,-50%) scale(1.2); opacity:1 }
-}
 @media(min-width:761px) {
   .tour .play { width:auto; padding:0 18px; font:600 13px/1.4 system-ui,sans-serif }
   .tour .play::after { content:attr(aria-label); margin-left:8px }
@@ -240,9 +201,9 @@ header .jump summary { border-radius:24px }
   .tour a { margin-left:auto }
 }
 @media(max-height:650px) and (max-width:760px) {
-  .blueprint { top:23%; width:min(85vw,46svh) }
   .cover .launch { margin-top:10px }
   .cover-copy { width:fit-content }
+  .cover:not(.in-step) .landscape::after { background:linear-gradient(0deg,#061c27 48%,#061c27ec 51%,transparent 59%) }
   .cover h1,.cover h2 { font-size:clamp(28px,5svh,34px) }
   .cover h1+p,.cover h2+p { font-size:14px }
 }
@@ -250,7 +211,6 @@ header .jump summary { border-radius:24px }
   :root { --bar:54px }
   .journey { --stage:max(340px,calc(100svh - var(--bar))) }
   .cover { align-items:center; justify-content:flex-start; padding:0 4% 52px }
-  .blueprint { width:min(46vw,85svh); top:44%; right:26% }
   .cover-copy { margin:0 }
   .cover h1,.cover h2 { font-size:min(4.6vw,8svh); margin:.1em 0 .3em }
   .cover h1+p,.cover h2+p { font-size:14px; line-height:1.6 }

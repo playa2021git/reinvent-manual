@@ -8,7 +8,6 @@ nav a:hover{color:var(--mint)}
 .header-cta,.header-cta:hover{border:1px solid #65e3db;background:#153959;border-radius:12px;color:#a6fff1;white-space:nowrap;min-height:46px;padding:9px 18px;font:700 15px/1.5 Arial,sans-serif;display:inline-flex;align-items:center}
 .header-cta span{font-size:18px;margin-left:13px}
 .cover{isolation:isolate;overflow:hidden;position:relative;background:radial-gradient(ellipse 49% 95% at 76% 57%,#186081 0%,#103763 47%,var(--night) 100%);color:#fafafd;padding:0 6.4%;display:flex;align-items:center;min-height:clamp(455px,62svh,780px)}
-.lab-grid{position:absolute;inset:-90px;z-index:-1;background-image:linear-gradient(90deg,#87d2ff17 1px,transparent 1px),linear-gradient(#87d2ff17 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(105deg,#0005,#000);transform:translateY(var(--grid,0))}
 .cover-copy{position:relative;z-index:1;padding:42px 0 54px}
 .course{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mint);font-weight:700;letter-spacing:.12em;margin:0}
 .course span{height:3px;width:36px;background:currentColor}
@@ -22,11 +21,6 @@ nav a:hover{color:var(--mint)}
 .launch span{font-size:1.25em}
 .launch a:hover{color:var(--sun)}
 .launch a:first-child:hover{background:var(--sun);color:var(--night);box-shadow:0 4px #b07b22}
-.blueprint{position:absolute;right:1%;width:54%;height:100%;top:0;pointer-events:none}
-.blueprint img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none}
-.plan{transform:translate3d(var(--farX,0),var(--far,0),0) rotate(var(--orbit,0deg))}
-.pcb{transform:translate3d(var(--midX,0),var(--mid,0),0) rotate(var(--angle,0deg));filter:drop-shadow(-10px 20px 16px #020d2499)}
-.parts{transform:translate3d(var(--nearX,0),var(--near,0),0);filter:drop-shadow(0 6px 3px #00112855)}
 .shortcuts{margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:32px 6%;max-width:1800px}
 .shortcuts a{display:flex;align-items:center;gap:18px;border-radius:18px;padding:24px;background:#d4f8ee;box-shadow:inset 0 -4px #14385d13;transition:transform .2s}
 .shortcuts a:hover{transform:translateY(-4px)}
@@ -86,7 +80,6 @@ nav a:hover{color:var(--mint)}
 }
 @media(max-width:920px){
  header nav{display:none}
- .blueprint{right:-3%}
  .shortcuts b{display:none}
  .shortcuts a{padding:18px 10px}
  .shortcuts svg{width:26px}
@@ -107,7 +100,6 @@ nav a:hover{color:var(--mint)}
  .cover h1+p{font-size:clamp(13px,3.7vw,16px)}
  .cover .launch{gap:18px;margin-top:18px}
  .cover .launch a{gap:6px;min-height:46px;font-size:clamp(13px,3.6vw,16px)}
- .blueprint{position:relative;right:auto;width:100%;height:min(73vw,350px);margin-top:10px}
  .shortcuts{grid-template-columns:1fr;gap:10px}
  .shortcuts a{padding:14px 20px;gap:18px}
  .shortcuts b{display:block}
@@ -122,8 +114,6 @@ nav a:hover{color:var(--mint)}
 header .brand{color:#f6fafb}
 header .brand>span:last-child{display:block}
 .cover h1 svg{top:96%}
-@media(min-width:761px){.blueprint img.parts{object-position:50% 100%}}
-@media(max-width:760px){.blueprint img.parts{object-position:50% 100%}}
 @media(min-width:1100px){.gem-stage{grid-template-columns:clamp(210px,22vw,340px) 1fr;padding:18px 24px}}
 @media(max-width:370px){.brand small{display:none}}
-@media(prefers-reduced-motion:reduce){.plan,.pcb,.parts,.lab-grid,.photo img,.shortcuts a:hover,.step-card:hover .step-illustration{transform:none}}
+@media(prefers-reduced-motion:reduce){.photo img,.shortcuts a:hover,.step-card:hover .step-illustration{transform:none}}

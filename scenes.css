@@ -24,15 +24,15 @@ main .section h2{letter-spacing:-.03em;line-height:1.35;text-wrap:balance}
 .experiment strong{font-size:18px;color:white}
 .experiment .lights rect{fill:#485572}
 .completion{display:flex;gap:18px;align-items:center;background:#102747;padding:12px 30px 12px 16px;border-radius:15px;color:white;font-weight:800}
-.flight{flex:1;height:7px;border-radius:4px;background:linear-gradient(to right,#60f3c9 var(--progress),#455c78 var(--progress));position:relative}
-.flight span{position:absolute;left:var(--progress);top:50%;transform:translate(-50%,-50%) rotate(45deg);font-size:27px;transition:left .48s}
+.check-progress{flex:1;height:7px;border-radius:4px;background:linear-gradient(to right,#60f3c9 var(--progress),#455c78 var(--progress));position:relative}
+.check-progress span{position:absolute;left:var(--progress);top:50%;transform:translate(-50%,-50%);transition:left .48s;
+ display:grid;place-items:center;width:25px;height:25px;background:#60f3c9;color:transparent;border-radius:50%;border:3px solid #102747}
+.complete .check-progress span{color:#073342;border-color:#60f3c9;box-shadow:0 0 15px #60f3c999}
 @keyframes transmit{to{stroke-dashoffset:-108}}
-@keyframes bob{to{transform:translateY(-8px) rotate(3deg)}}
 @keyframes scan{from{transform:translateY(-49px)}to{transform:translateY(60px)}}
 @keyframes enter{from{transform:translateY(24px) rotate(-4deg) scale(.9)}}
 @media(prefers-reduced-motion:no-preference){
  .pulse-wire{animation:transmit 1.7s linear infinite}
- .floating{transform-origin:75% 50%;animation:bob 2.5s ease-in-out infinite alternate}
  .scanner{animation:scan 1.6s ease-in-out alternate infinite}
  .receiver{transform-origin:center;animation:enter .5s ease-out}
  .gem-stage img,.step-illustration{transition:transform .45s}
