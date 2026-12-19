@@ -1,3 +1,32 @@
+// Only visitors entering from the public portfolio use the portable AI instructions.
+const fromPortfolio = new URLSearchParams(location.search).get('via') === 'lab';
+function portfolioLinks(root){
+  if(!fromPortfolio)return;
+  for(const link of root.querySelectorAll('a[href^="https://playa2021git.github.io/"]')){
+    const url = new URL(link.href);
+    if(['/reinvent-device-guide/','/block2script-prompt-builder/','/reinvent-manual/'].includes(url.pathname)){
+      url.searchParams.set('via','lab');
+      link.href=url.href;
+    }
+  }
+}
+portfolioLinks(document);
+if(fromPortfolio){
+  const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  while(walk.nextNode()){
+    const node=walk.currentNode;
+    if(!node.parentElement.closest('script,style,textarea,code')&&node.data.includes('Gem')){
+      node.data=node.data.replace(/専用Gem|Gem(?!ini)/g,'AI');
+    }
+  }
+  const roles=['coach','idea','code','program'];
+  document.querySelectorAll('.gem-link').forEach((link,i)=>{
+    link.href='https://playa2021git.github.io/tech-education-lab/skills/#'+roles[i];
+    link.textContent=link.textContent.replace('を開く','の指示文');
+  });
+  document.querySelector('.gem-intro').textContent='使いたいAIの指示文をコピーして、スキル作成画面やチャットに貼り付けます。続けて自分の相談内容を入力してください。';
+}
+
 function gemLink(index) {
   const link=document.querySelectorAll('.gem-link')[index].cloneNode(true);
   link.removeAttribute('class');
@@ -34,6 +63,10 @@ const developmentScreens = [
 
 const dialog = document.querySelector('#step-dialog');
 const stepTitle = document.querySelector('#step-title');
+if(fromPortfolio){
+  developmentScreens[1].label='② AIに貼り付け';
+  developmentScreens[1].caption='公開用のコードメーカーV3の指示文を設定してから、作品の指示文を貼り付けます。';
+}
 const stepContent = document.querySelector('#dialog-content');
 const previousStep = document.querySelector('#previous-step');
 const nextStep = document.querySelector('#next-step');
@@ -52,6 +85,7 @@ function showStep(index) {
     <h3>困ったときは</h3><p>${step.help}</p>
     ${step.link ? `<a href="${step.link}" target="_blank" rel="noopener">${step.label} ↗</a>` : ''}</div>
   `;
+  portfolioLinks(stepContent);
   if (index === 2) {
     stepContent.insertAdjacentHTML('afterbegin', `
       <aside class="development-screens" aria-label="操作画面">
