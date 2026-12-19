@@ -12,6 +12,7 @@ function portfolioLinks(root){
 }
 portfolioLinks(document);
 if(fromPortfolio){
+  document.querySelector('.wiring-link').href='wiring.html?via=lab';
   const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   while(walk.nextNode()){
     const node=walk.currentNode;

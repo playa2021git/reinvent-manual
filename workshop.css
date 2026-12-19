@@ -1,4 +1,4 @@
-:root { --bar: 72px }
+:root { --bar: 64px }
 html { scroll-behavior:auto; scroll-padding-top:0 }
 main [id] { scroll-margin-top:calc(var(--bar) + 12px) }
 header {
@@ -28,29 +28,6 @@ header .jump summary { border-radius:24px }
   transform:scale(1.13); transition:opacity .65s,transform 1.15s cubic-bezier(.19,.8,.31,1)
 }
 .landscape .current { opacity:1; transform:scale(var(--zoom,1)) }
-/* Frame the bench and its light paths together so they stay registered at every size. */
-.model {
-  position:absolute; width:max(100%,calc(var(--stage) * 1.777)); aspect-ratio:1672/941;
-  left:77%; top:48%; translate:-77% -48%; transform-origin:69% 55%;
-}
-.model img,.model svg { position:absolute; inset:0; width:100%; height:100% }
-.model path { stroke:#fff9c7; stroke-width:5; filter:drop-shadow(0 0 6px #ffc318); stroke-dasharray:9 105 }
-.model.current path { animation:signal 4s ease-in-out infinite }
-.model path:nth-child(2) { animation-delay:1s }
-.model path:nth-child(3) { animation-delay:2s }
-.model path:nth-child(4) { animation-delay:3s }
-@keyframes signal {
-  0% { stroke-dashoffset:10; opacity:0 }
-  10%,38% { opacity:1 }
-  52%,100% { stroke-dashoffset:-101; opacity:0 }
-}
-.still .model svg { display:none }
-.landscape::after {
-  content:""; background:linear-gradient(0deg,#04171edb,transparent 17%),
-    linear-gradient(90deg,#031d28d9,#07252d88 33%,transparent 54%);
-}
-.cover:not(.in-step) .course span { background:#ffdf79; box-shadow:0 0 12px #ffcf55 }
-
 .in-step .landscape::after {
   background:linear-gradient(0deg,#061736bc,transparent 30%),
     linear-gradient(90deg,#021439f7 0%,#032555d9 34%,#00205345 65%,transparent)
@@ -113,7 +90,7 @@ header .jump summary { border-radius:24px }
   header { gap:7px; padding:0 3% }
   #motion { width:34px; height:34px; font-size:12px }
   header .brand small { display:none }
-  .journey { --stage:max(520px,calc(100svh - var(--bar))) }
+  .journey { --stage:clamp(488px,145vw,calc(100svh - var(--bar))) }
   .cover { align-items:end; justify-content:center; padding:0 5% clamp(78px,12svh,124px) }
   .cover-copy { margin:0; width:min(100%,480px) }
   .cover h1,.cover h2 { font-size:clamp(30px,min(9.5vw,5.4svh),46px); margin:.2em 0 .46em }
@@ -121,9 +98,6 @@ header .jump summary { border-radius:24px }
   .course { font-size:12px }
   .cover .launch { margin-top:15px; gap:14px }
   .cover .launch :is(button,a:first-child) { min-height:46px; padding:6px 16px; gap:10px; font-size:15px }
-  .model {
-    width:max(100%,calc(var(--stage) * .97)); left:89%; top:0; translate:-89% 0;
-  }
   .in-step .landscape > img { height:66%; object-position:center 36% }
   .landscape::after,.in-step .landscape::after {
     background:linear-gradient(0deg,#061c27 45%,#061c27d9 49%,transparent 56%)
@@ -135,12 +109,6 @@ header .jump summary { border-radius:24px }
   .stops { gap:0; padding:2px }
   .stops button { width:clamp(25px,7.8vw,34px); height:32px; font-size:12px }
   .tour a { position:absolute; right:4%; bottom:calc(var(--stage) - 78px); padding:4px 12px; font-size:12px }
-}
-@media(min-width:761px) and (max-aspect-ratio: 9/10) {
-  .cover:not(.in-step) { align-items:end; padding:0 7% 12svh }
-  .model { width:max(100%,var(--stage)); top:0; translate:-77% 0 }
-  .cover:not(.in-step) .landscape::after { background:linear-gradient(0deg,#061c27 44%,transparent 55%) }
-  .cover h1 { font-size:min(6.5vw,5.1svh) }
 }
 @media(max-width:380px) {
   header { gap:5px }
@@ -179,7 +147,7 @@ header .jump summary { border-radius:24px }
 #evaluation .eval-foot,#evaluation article:not(.top-eval) :is(small,p) { color:#d9ebff }
 #finish {
   color:white; background:linear-gradient(90deg,#051d29f7,#062635bf 50%,#05192266),
-    url(assets/workshop.webp) center 58%/cover;
+    url(assets/project.svg) center 58%/cover;
 }
 #finish p { color:#f2f8ff; text-shadow:0 2px 6px #00143a }
 .checklist { background:#fcfdff; color:#0c2547; border-radius:22px; padding:clamp(16px,2.5vw,42px) }
@@ -203,7 +171,6 @@ header .jump summary { border-radius:24px }
 @media(max-height:650px) and (max-width:760px) {
   .cover .launch { margin-top:10px }
   .cover-copy { width:fit-content }
-  .cover:not(.in-step) .landscape::after { background:linear-gradient(0deg,#061c27 48%,#061c27ec 51%,transparent 59%) }
   .cover h1,.cover h2 { font-size:clamp(28px,5svh,34px) }
   .cover h1+p,.cover h2+p { font-size:14px }
 }
@@ -217,4 +184,112 @@ header .jump summary { border-radius:24px }
   .cover .launch { margin-top:12px }
   .cover .launch :is(button,a:first-child) { min-height:42px; padding:5px 16px }
   .tour { bottom:3% }
+}
+
+/* Keep the title and controls outside the wiring illustration. */
+.cover:not(.in-step){
+  --head:clamp(102px,14.5svh,146px);
+  --foot:clamp(60px,8.5svh,80px);
+  padding:0; background:#fff; align-items:start;
+}
+.cover:not(.in-step) .landscape {
+  inset:var(--head) 0 var(--foot); height:auto;
+  overflow:hidden; background:#f6f8fa; z-index:0;
+}
+.cover:not(.in-step) .landscape::after {content:none}
+.cover:not(.in-step) .city { object-position:center 68%; transform:none }
+.cover:not(.in-step) .cover-copy:not([hidden]){
+  width:100%;height:var(--head);padding:0 5%;margin:0;
+  display:grid;grid-template-columns:1fr auto;
+  align-content:center;align-items:center;row-gap:4px;
+  color:#071d40; text-shadow:none;
+}
+.cover:not(.in-step) .course{
+  color:#285172; font-size:clamp(12px,1vw,18px);letter-spacing:.1em;line-height:1.55
+}
+.cover:not(.in-step) .course span { background:#0988bc;box-shadow:none;width:28px }
+.cover h1{margin:0;font-size:min(3.53vw,6.6svh);letter-spacing:-.055em;line-height:1.34;white-space:nowrap}
+.cover h1 br{display:none}
+.cover h1 em{color:#0860cb}
+.cover:not(.in-step) .launch{grid-area:1 / 2 / 3 / 3;margin:0;gap:1.6vw;flex-direction:row-reverse}
+.cover:not(.in-step) .launch a {font-size:clamp(14px,1.14vw,21px);text-shadow:none}
+.cover:not(.in-step) .launch a+a:hover { color:#0059b0 }
+.cover:not(.in-step) .launch a:first-child{
+  background:#065fcb; color:white; font-size:clamp(15px,1.2vw,21px);
+  padding:9px 1.7vw;min-height:48px;gap:1.3vw;box-shadow:none;
+}
+.cover:not(.in-step) .launch a:first-child:hover{background:#004da6}
+.cover:not(.in-step) .tour{
+  left:5%;right:5%;bottom:0;height:var(--foot);color:#10274a
+}
+.cover:not(.in-step) .tour::after {text-shadow:none;color:#405572}
+.cover:not(.in-step) .tour :is(button,a,.stops){
+  color:#17314c;background:#f0f5fa;border-color:#dce5f0;
+}
+.cover:not(.in-step) .tour :is(button:enabled:hover,a:hover,button[aria-current]){color:white;background:#075dbe}
+@media(min-aspect-ratio:21/10){
+ .cover:not(.in-step) .city{object-fit:contain}
+}
+@media(max-width:1080px) {
+ .cover:not(.in-step) .cover-copy:not([hidden]){padding:0 3%}
+ .cover:not(.in-step) .launch{gap:12px}
+}
+@media(max-aspect-ratio:3/2),(max-width:870px) {
+ .cover:not(.in-step) { --head:28%; --foot:28%; align-items:stretch; background:#fff }
+ .cover:not(.in-step) .cover-copy:not([hidden]) { display:block; padding:0; position:static; height:auto; align-self:start; text-align:center; margin:0 }
+ .cover:not(.in-step) .course { justify-content:center; margin-top:5svh; font-size:clamp(12px,1.8vw,18px); }
+ .cover:not(.in-step) .course span {display:none}
+ .cover h1 {font-size:min(8.4vw,5.7svh);margin:1.3svh 0 0;line-height:1.28}
+ .cover h1 em{font-size:1.18em}
+ .cover h1 br{display:block}
+ .cover:not(.in-step) .launch {position:absolute;left:0;right:0;bottom:15%;justify-content:center;gap:5vw;flex-direction:row}
+ .cover:not(.in-step) .launch a:first-child {padding:8px 18px;gap:10px;min-height:44px;font-size:14px}
+ .cover:not(.in-step) .city{object-fit:contain}
+ .cover:not(.in-step) .landscape { background:#fff; inset:var(--head) 0 var(--foot) }
+ .cover:not(.in-step) .city {object-position:center}
+ .cover:not(.in-step) .tour{height:12%;left:0;right:0;justify-content:center}
+ .cover:not(.in-step) .tour a:not(.wiring-link), .cover:not(.in-step) .tour::after {display:none}
+}
+@media(max-width:760px){
+ .cover:not(.in-step) {--head:35%;--foot:33%}
+ .cover:not(.in-step) .launch {bottom:18%;gap:12px}
+ .cover:not(.in-step) .launch a {font-size:13px}
+ .cover:not(.in-step) .tour {bottom:1%}
+ .cover:not(.in-step) .course{margin-top:calc(var(--stage) * .065)}
+ .cover h1{margin:calc(var(--stage) * .02) 0 0;font-size:min(8.7vw,calc(var(--stage) * .065))}
+}
+.cover.in-step .wiring-link {display:none}
+.cover:not(.in-step) .tour .wiring-link {color:#0559b5;border-color:#a7cef6;background:#edf6ff}
+.cover:not(.in-step) .tour .wiring-link:hover {color:white;background:#075dbe}
+@media(max-width:1110px) {
+ .journey.travel .cover:not(.in-step) .tour::after {display:none}
+ .cover:not(.in-step) .tour .wiring-link {margin-left:auto}
+ .cover:not(.in-step) .tour a:last-child {margin-left:0}
+}
+@media(max-aspect-ratio:3/2),(max-width:870px) {
+ .cover:not(.in-step) .tour .wiring-link {position:static; margin:0; padding:5px 12px; font-size:13px}
+}
+@media(max-width:760px) {
+ .cover:not(.in-step) .tour .wiring-link {
+   position:absolute; bottom:calc(var(--stage) * .89); right:5%;
+ }
+ .cover:not(.in-step) .course {width:max-content; justify-content:flex-start; margin:calc(var(--stage) * .045) 5% 0; letter-spacing:.02em}
+ .cover:not(.in-step) h1 {margin-top:calc(var(--stage) * .045)}
+}
+@media(max-width:360px) {
+ .cover:not(.in-step) .tour .wiring-link {font-size:12px;padding-inline:8px}
+}
+@media(max-height:580px) and (min-aspect-ratio:3/2) and (max-width:870px) {
+ .journey {--stage:max(290px,calc(100svh - var(--bar)))}
+ .cover:not(.in-step) {--head:72px;--foot:52px}
+ .cover:not(.in-step) .cover-copy:not([hidden]) {display:grid;height:var(--head);padding:0 3%;text-align:left}
+ .cover:not(.in-step) .course {margin:0;justify-content:start;font-size:11px}
+ .cover:not(.in-step) h1 {font-size:3.6vw;margin:0}
+ .cover h1 br {display:none}
+ .cover h1 em {font-size:1em}
+ .cover:not(.in-step) .launch {position:static}
+ .cover:not(.in-step) .launch a:first-child {min-height:36px;padding:5px 12px;font-size:13px}
+ .cover:not(.in-step) .launch a+a {display:none}
+ .cover:not(.in-step) .tour {height:var(--foot);bottom:0}
+ .cover:not(.in-step) .tour .wiring-link {position:static}
 }

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>micro:bitの配線をたどろう｜RE:INVENT LAB</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#f3f7fb;color:#0a2144;font:16px/1.65 system-ui,sans-serif}
+    main{max-width:1600px;margin:auto}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 3%}
+    h1{font-size:clamp(22px,2vw,36px);margin:0}
+    .filters{display:flex;flex-wrap:wrap;gap:6px}
+    button{font:inherit;font-weight:bold;font-size:14px;cursor:pointer;background:white;color:inherit;border:1px solid #c4d1e3;padding:9px 17px;border-radius:24px}
+    button[aria-pressed=true]{background:#074fba;color:white}
+    button:focus-visible,a:focus-visible{outline:3px solid #cc7100;outline-offset:3px}
+    .drawing{overflow:auto}
+    object{display:block;width:100%;aspect-ratio:1920/819;pointer-events:none}
+    footer{padding:14px 3%}
+    output{font-size:clamp(15px,1.3vw,19px);font-weight:700}
+    p{font-size:15px;color:#364b60;margin:.6em 0}
+    a{color:#074fba;font-weight:700}
+    @media(max-width:680px){
+      button{font-size:13px;padding:8px 11px}
+      object{width:185%}
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>micro:bitの配線をたどろう</h1>
+    <div class="filters" role="group" aria-label="表示する配線">
+      <button aria-pressed="true">すべて</button>
+      <button data-device="0" aria-pressed="false">P0　サーボモーター</button>
+      <button data-device="1" aria-pressed="false">P1　人感センサ</button>
+      <button data-device="2" aria-pressed="false">P2　土壌水分センサ</button>
+      <button data-pin="3V" aria-pressed="false">3V</button>
+      <button data-pin="GND" aria-pressed="false">GND</button>
+    </div>
+  </header>
+  <div class="drawing">
+    <object data="assets/project.svg" type="image/svg+xml" aria-label="micro:bitと3つの機器をつなぐ配線のイメージ"></object>
+  </div>
+  <footer>
+    <output aria-live="polite">信号線 3本 ＋ 3V（赤）3本 ＋ GND（黒）3本 ＝ 合計 9本</output>
+    <p><strong>実機をつなぐ前に</strong>　この図は配線の考え方を示しています。各機器の動作電圧と必要な電流を先生と確認しましょう。サーボを別電源で動かすときは、GNDをmicro:bitと共通にし、別電源のプラスはmicro:bitの3V端子につながないでください。</p>
+    <a href="./">← 制作マニュアルへ</a>
+  </footer>
+</main>
+<script>
+  const drawing = document.querySelector('.drawing');
+  const diagram = drawing.querySelector('object');
+  const filters = [...document.querySelectorAll('.filters button')];
+  const output = document.querySelector('output');
+  const notes = [
+    output.textContent,
+    'サーボモーター　P0（黄）・3V（赤）・GND（黒）',
+    '人感センサ　P1（青）・3V（赤）・GND（黒）',
+    '土壌水分センサ　P2（緑）・3V（赤）・GND（黒）',
+    '3V端子には、各機器の赤い電源線が合計3本集まります。',
+    'GND端子には、各機器の黒い線が合計3本集まります。'
+  ];
+  function highlight() {
+    const active = filters.find(button => button.getAttribute('aria-pressed') === 'true');
+    const {device, pin} = active.dataset;
+    // Both the wires and their shadows share the same identifiers in the cover SVG.
+    diagram.contentDocument?.querySelectorAll('[data-device]').forEach(path => {
+      const visible = (!device || device === path.dataset.device) && (!pin || pin === path.dataset.pin);
+      path.style.opacity = visible ? '1' : '.065';
+    });
+    const center = device === '0' ? .40 : device === '2' ? .65 : .5;
+    drawing.scrollLeft = drawing.scrollWidth * center - drawing.clientWidth / 2;
+  }
+  filters.forEach((button, index) => button.addEventListener('click', () => {
+    filters.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    output.textContent = notes[index];
+    highlight();
+  }));
+  diagram.addEventListener('load', highlight);
+  window.addEventListener('resize', highlight);
+  highlight();
+  if (new URLSearchParams(location.search).get('via') === 'lab') {
+    document.querySelector('footer a').href = './?via=lab';
+  }
+</script>
+</body>
+</html>
