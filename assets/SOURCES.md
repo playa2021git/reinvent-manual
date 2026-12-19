@@ -15,3 +15,8 @@ ChatGPT Imageで生成。配線図や実際に動作した証拠を示すもの�
 ## V3 表紙と操作例
 - board.svg、plan.svg、tools.svg、favicon.svg はこのマニュアル用に作図したSVG。表紙の基板はイメージです。
 - guide-block2script.jpg は Block2Script V3 で表示と基板音楽のプログラムをブロックに反映した画面です。
+
+## 制作場面のスクロール演出
+- coast.webp と night.webp は、海辺の学校と星空をイメージして ChatGPT Image で生成した架空の風景です。
+- wing.svg は基板の回路をモチーフに、このマニュアル用に作図しました。
+- step-*.webp は既存の各制作イラストをウェブ表示用に圧縮したものです。

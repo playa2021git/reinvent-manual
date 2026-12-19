@@ -96,6 +96,7 @@ showDemo('light');
 
 function progress(){
   const total=checks.length,done=checks.filter(c=>c.checked).length;
+  document.querySelector('#finish').classList.toggle('complete',done===total);
   document.querySelector('#done-count').textContent=done===total?'確認完了！':done+' / '+total+' 項目';
   document.querySelector('.flight').style.setProperty('--progress',done/total*100+'%');
 }

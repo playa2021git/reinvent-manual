@@ -1,31 +1,50 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b2142"><title>RE:INVENT LAB — 困った、をつくる力に。</title><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="stylesheet" href="style.css?v=lab3"><link rel="stylesheet" href="lab.css?v=3"><link rel="stylesheet" href="scenes.css"></head><body>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b2142"><title>RE:INVENT LAB — 困った、をつくる力に。</title><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="stylesheet" href="style.css?v=lab3"><link rel="stylesheet" href="lab.css?v=3"><link rel="stylesheet" href="scenes.css"><link rel="stylesheet" href="flight.css"></head><body>
 <header>
 <a class="brand" href="#" aria-label="RE:INVENT LAB ページの先頭へ"><img src="assets/favicon.svg" width="42" height="42" alt=""><span>RE:INVENT <b>LAB</b><small>再発明プロジェクト 制作マニュアル</small></span></a>
 <nav aria-label="メイン"><a href="#steps">制作手順</a><a href="#workbench">作品例</a><a href="#help">Gem・よくある質問</a><a href="#evaluation">評価</a></nav>
 <a class="header-cta" href="https://playa2021git.github.io/block2script-v3/" target="_blank" rel="noopener">Block2Script V3 <span>↗</span></a>
+<button id="motion" hidden type="button" aria-label="動きを止める" title="動きを止める">Ⅱ</button>
 <details class="jump"><summary>目次</summary><div></div></details></header>
-<main><section class="cover" aria-labelledby="cover-title">
-<div class="lab-grid"></div>
-<div class="cover-copy">
-<p class="course"><span></span> 中学校 技術科　/　計測・制御</p>
-<h1 id="cover-title">その「困った」を、<br><em>きみの再発明<svg viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 Q153 -2 394 9 Q233 3 42 16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></em>に。</h1>
-<p>身近な人の困りごとを見つけて、<br>micro:bit で毎日を変える製品をつくろう。</p>
-<div class="launch"><a href="#steps">制作をはじめる <span>→</span></a><a href="#about">再発明って何？ <span>↓</span></a></div>
+<main>
+<div class="journey">
+<section class="cover" aria-labelledby="cover-title">
+  <div class="landscape" aria-hidden="true">
+    <img class="current" src="assets/coast.webp" fetchpriority="high" alt="">
+  </div>
+  <div class="cover-copy">
+    <p class="course"><span></span> 中学校 技術科　/　計測・制御</p>
+    <h1 id="cover-title">その「困った」を、<br><em>きみの再発明<svg viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 Q153 -2 394 9 Q233 3 42 16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></em>に。</h1>
+    <p>身近な人の困りごとを見つけて、<br>micro:bit で毎日を変える製品をつくろう。</p>
+    <div class="launch"><a href="#steps">制作をはじめる <span>→</span></a><a href="#about">再発明って何？ <span>↓</span></a></div>
+  </div>
+  <div class="blueprint" aria-hidden="true">
+    <div class="plan"></div>
+    <div class="pcb">
+      <div class="glider">
+        <div class="wing port"></div><div class="wing starboard"></div>
+        <img src="assets/board.svg" alt="">
+      </div>
+    </div>
+    <div class="parts"></div>
+  </div>
+  <div class="tour" hidden>
+    <button class="back" aria-label="前の場面へ">←</button>
+    <div class="stops"></div>
+    <button class="forward" aria-label="次の場面へ">→</button>
+    <button class="play" aria-label="自動再生" title="自動再生">▶</button>
+    <a href="#steps">手順一覧へ ↓</a>
+  </div>
+</section>
 </div>
-<div class="blueprint">
-<img src="assets/plan.svg" class="plan" alt="">
-<img src="assets/board.svg" class="pcb" alt="5×5のLEDでハートを表示するmicro:bitのイラスト">
-<img src="assets/tools.svg" class="parts" alt="">
-</div></section>
 <section class="shortcuts" aria-label="目的から探す"><a href="#steps"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h5v5H5zM15 7h12M5 14h5v5H5zM15 16h12M5 23h5v5H5zM15 25h12"/></svg><div><strong>制作の6ステップ</strong><span>今やることを確かめる</span></div><b>↗</b></a><a href="#help"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15 4Q14 15 4 16Q14 17 15 28Q16 17 26 16Q16 15 15 4ZM26 3v7M22.5 6.5h7"/></svg><div><strong>Gemに相談する</strong><span>アイデアからコードまで</span></div><b>↗</b></a><a href="#evaluation"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27V16h5v11zM14 27V10h5v17zM23 27V5h5v22z"/></svg><div><strong>評価のポイント</strong><span>工夫や成果の伝え方</span></div><b>↗</b></a></section>
 <section id="about" class="intro section"><div class="about-top"><div><div class="eyebrow">SMALL PROBLEM. BIG POSSIBILITY.</div><h2>目の前のひとりに、<br>役立つ再発明。</h2><p>「水やりを忘れる」「開いたことに気づけない」。<br>自分や身近な人の小さな困りごとが、製品の出発点です。<br>すでにある道具や習った技術を組み合わせて、困りごとに合う製品へ。<br>きみなりの工夫を加えて、動く形にしよう。</p></div><div class="photo"><img src="assets/hero.png" loading="lazy" alt="micro:bitで水やり装置を試作する生徒" width="1536" height="1024"></div></div><div class="flow"><div><span>☀</span><b>気づく</b><small>センサで情報を受け取る</small></div><i>→</i><div><span>▦</span><b>考える</b><small>プログラムで判断する</small></div><i>→</i><div><span>⚑</span><b>動かす</b><small>音・光・動きで知らせる</small></div></div></section>
 <section id="steps" class="section steps"><div class="section-heading"><div><div class="eyebrow">YOUR MAKING JOURNEY</div><h2>つくる道のり、6ステップ。</h2></div><p>初めての人はSTEP 01へ。続きの人は、取り組む手順を開こう。<br>各手順で、やることと残すものを確認できます。</p></div><div class="step-grid">
-<button class="step-card" data-step="0"><div class="card-top"><span>STEP 01</span><span>↗</span></div><img class="step-illustration" src="assets/step-observe.png" alt="身近な人の困りごとを聞き、メモを取る" loading="lazy"><h3>困りごとを見つける</h3><p>誰が、いつ、何に困っている？<br>身近な場面をひとつ選ぼう。</p><div class="card-footer">残すもの <b>困りごとのメモ</b></div></button>
-<button class="step-card" data-step="1"><div class="card-top"><span>STEP 02</span><span>↗</span></div><img class="step-illustration" src="assets/step-choose.png" alt="製品の図を描き、必要な部品を選ぶ" loading="lazy"><h3>製品と部品を考える</h3><p>何を感知して、どう動く？<br>目的に合った技術を選ぼう。</p><div class="card-footer">残すもの <b>製品の図・部品リスト</b></div></button>
-<button class="step-card" data-step="2"><div class="card-top"><span>STEP 03</span><span>↗</span></div><img class="step-illustration" src="assets/step-program.png" alt="Chromebookでプログラムを作り、micro:bitを動かす" loading="lazy"><h3>つくって、動かす</h3><p>Block2Script V3でプログラムを作り、<br>部品をひとつずつ動かそう。</p><div class="card-footer">残すもの <b>試作品・プログラム</b></div></button>
-<button class="step-card" data-step="3"><div class="card-top"><span>STEP 04</span><span>↗</span></div><img class="step-illustration" src="assets/step-improve.png" alt="条件を変えて試し、結果を記録する" loading="lazy"><h3>試して、よくする</h3><p>本当に困りごとを解決できる？<br>結果を比べ、改良しよう。</p><div class="card-footer">残すもの <b>動作動画・実験の記録</b></div></button>
-<button class="step-card" data-step="4"><div class="card-top"><span>STEP 05</span><span>↗</span></div><img class="step-illustration" src="assets/step-analyze.png" alt="試作品の結果や部品代を比較して考察する" loading="lazy"><h3>製品の価値を整理する</h3><p>役立つ理由と、残る課題は？<br>部品代も確かめよう。</p><div class="card-footer">残すもの <b>考察・費用の概算</b></div></button>
-<button class="step-card" data-step="5"><div class="card-top"><span>STEP 06</span><span>↗</span></div><img class="step-illustration" src="assets/step-present.png" alt="図と動作動画を使って製品を発表する" loading="lazy"><h3>伝わる発表にする</h3><p>どんな人の、何が変わる？<br>解説図と動画で伝えよう。</p><div class="card-footer">残すもの <b>発表スライド</b></div></button></div></section>
+<button class="step-card" data-step="0"><div class="card-top"><span>STEP 01</span><span>↗</span></div><img class="step-illustration" src="assets/step-observe.webp" alt="身近な人の困りごとを聞き、メモを取る" loading="lazy"><h3>困りごとを見つける</h3><p>誰が、いつ、何に困っている？<br>身近な場面をひとつ選ぼう。</p><div class="card-footer">残すもの <b>困りごとのメモ</b></div></button>
+<button class="step-card" data-step="1"><div class="card-top"><span>STEP 02</span><span>↗</span></div><img class="step-illustration" src="assets/step-choose.webp" alt="製品の図を描き、必要な部品を選ぶ" loading="lazy"><h3>製品と部品を考える</h3><p>何を感知して、どう動く？<br>目的に合った技術を選ぼう。</p><div class="card-footer">残すもの <b>製品の図・部品リスト</b></div></button>
+<button class="step-card" data-step="2"><div class="card-top"><span>STEP 03</span><span>↗</span></div><img class="step-illustration" src="assets/step-program.webp" alt="Chromebookでプログラムを作り、micro:bitを動かす" loading="lazy"><h3>つくって、動かす</h3><p>Block2Script V3でプログラムを作り、<br>部品をひとつずつ動かそう。</p><div class="card-footer">残すもの <b>試作品・プログラム</b></div></button>
+<button class="step-card" data-step="3"><div class="card-top"><span>STEP 04</span><span>↗</span></div><img class="step-illustration" src="assets/step-improve.webp" alt="条件を変えて試し、結果を記録する" loading="lazy"><h3>試して、よくする</h3><p>本当に困りごとを解決できる？<br>結果を比べ、改良しよう。</p><div class="card-footer">残すもの <b>動作動画・実験の記録</b></div></button>
+<button class="step-card" data-step="4"><div class="card-top"><span>STEP 05</span><span>↗</span></div><img class="step-illustration" src="assets/step-analyze.webp" alt="試作品の結果や部品代を比較して考察する" loading="lazy"><h3>製品の価値を整理する</h3><p>役立つ理由と、残る課題は？<br>部品代も確かめよう。</p><div class="card-footer">残すもの <b>考察・費用の概算</b></div></button>
+<button class="step-card" data-step="5"><div class="card-top"><span>STEP 06</span><span>↗</span></div><img class="step-illustration" src="assets/step-present.webp" alt="図と動作動画を使って製品を発表する" loading="lazy"><h3>伝わる発表にする</h3><p>どんな人の、何が変わる？<br>解説図と動画で伝えよう。</p><div class="card-footer">残すもの <b>発表スライド</b></div></button></div></section>
 <section id="devices" class="device-section section"><div><div class="eyebrow">MEET YOUR TOOLS</div><h2>「こんなことできる？」を、<br>部品から見つけよう。</h2><p>再発明のプログラムは、主に<a href="https://playa2021git.github.io/block2script-v3/" target="_blank" rel="noopener">Block2Script V3 ↗</a>で作ります。<br>部品はデバイスガイドで選ぼう。V3は下のUSB接続手順を使います。</p><a class="button primary" href="https://playa2021git.github.io/reinvent-device-guide/" target="_blank" rel="noopener">デバイスガイドを開く ↗</a><small class="device-note">一覧にない部品は用意されません。将来の改良案として書くのはOK。</small></div><figure class="real-device"><svg class="board-photo" viewBox="22 112 465 370" role="img" aria-labelledby="front-photo-title"><title id="front-photo-title">教室で使うmicro:bitの表面。5×5のLED、A・Bボタン、金色のタッチロゴ</title><defs><clipPath id="front-board-crop"><polygon points="52,149 415,118 473,461 29,472"/></clipPath></defs><image href="assets/microbit-v2-front.jpg" width="800" height="600" clip-path="url(#front-board-crop)"/></svg><figcaption><b>教室で使うmicro:bit</b><span>LEDのある表面が、明るさを調べる面です。</span></figcaption><details><summary>裏面と内蔵スピーカーを見る<span>＋</span></summary><svg class="board-photo" viewBox="29 177 436 389" role="img" aria-labelledby="back-photo-title"><title id="back-photo-title">micro:bitの裏面。中央に銀色の内蔵スピーカーがある</title><defs><clipPath id="back-board-crop"><polygon points="51,219 385,183 452,506 73,554"/></clipPath></defs><image href="assets/microbit-v2-back.jpg" width="800" height="600" clip-path="url(#back-board-crop)"/></svg><p>教室で使うmicro:bitには内蔵スピーカーがあります。引き出し警報の例は、このスピーカーで音を鳴らします。表面のLEDを上向きに置きますが、音が出る部品は裏面です。</p></details><a class="photo-credit" href="https://github.com/microsoft/pxt-microbit/tree/master/docs/static/v2" target="_blank" rel="noopener">写真：Microsoft MakeCode教材（MIT） ↗</a></figure></section>
 
 <section class="connect section" id="usb">
@@ -102,7 +121,7 @@
         </div>
       </li>
       <li class="gem-stage">
-        <img src="assets/step-present.png" width="362" height="241" loading="lazy" alt="製品のしくみを図で発表する様子">
+        <img src="assets/step-present.webp" width="362" height="241" loading="lazy" alt="製品のしくみを図で発表する様子">
         <div class="gem-stage-copy">
           <h3><span class="gem-stage-number">4</span> プログラムを図で説明する</h3>
           <p>完成したScriptを渡して、入力・判断・出力を1枚の図にまとめよう。条件や動きが実物と合っているか確かめて、発表に使おう。</p>
@@ -129,4 +148,4 @@
   <button type="button" id="previous-step">← 前の手順</button>
   <button type="button" id="next-step"></button>
 </div>
-</dialog><script src="app.js?v=5"></script><script src="scenes.js"></script></body></html>
+</dialog><script src="app.js?v=6"></script><script src="scenes.js?v=2"></script><script src="flight.js"></script></body></html>
