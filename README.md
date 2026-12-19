@@ -52,3 +52,6 @@ Microsoft MakeCode教材の実物写真から教室で使うmicro:bitのみを�
 
 ## 表紙と表示確認
 Google Gemini の [Nano Banana Parallax](https://github.com/google-gemini/demolab/tree/main/skills/nano-banana-parallax) の構図設計、視差、複数画面幅の確認方法を参考にしました。独自のSVGで構成し、外部の画像生成APIや追加ライブラリは使いません。端末で動きを減らす設定が有効な場合は視差を止めます。公開時は手順ダイアログとGemリンク、作品例タブ、チェックの保存も確認してください。
+
+## 動かせる作品例
+scenes.js と scenes.css は画面内だけの教材です。実機・カメラのアクセス許可は不要です。作品例では、明るさ50と51、分類あり／なし、199gと200g、傾き0°／30°／60°を切り替えて出力を確認できます。実験の見本ではコマ送りで入力、判定、出力を説明します。目次から各章に移動できます。表紙の基板と作品例は assets/board.svg を共有しています。

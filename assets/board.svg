@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 530">
+<style>#flat:target{transform:translate(162px,103px)} #flat:target .display{display:none}</style>
 <defs>
  <linearGradient id="pcb" x2=".6" y2="1"><stop stop-color="#343f58"/><stop offset=".56" stop-color="#141c30"/><stop offset="1" stop-color="#10192a"/></linearGradient>
  <linearGradient id="metal" x2=".7" y2="1"><stop stop-color="#fcffff"/><stop offset=".48" stop-color="#b5c7da"/><stop offset=".5" stop-color="#e7edf8"/><stop offset="1" stop-color="#8897b2"/></linearGradient>
@@ -19,7 +20,7 @@
  <g id="row"><use href="#lit"/><use href="#lit" x="30"/><use href="#lit" x="60"/><use href="#lit" x="90"/><use href="#lit" x="120"/></g>
  <path id="outline" d="M32 0H368Q400 0 400 32V325H0V32Q0 0 32 0Z"/>
 </defs>
-<g transform="translate(362 271) rotate(-13) skewX(4) translate(-200 -162)">
+<g id="flat" transform="translate(362 271) rotate(-13) skewX(4) translate(-200 -162)">
  <use href="#outline" y="15" x="-5" fill="#070c18" stroke="#050918" stroke-width="5"/>
  <use href="#outline" y="9" x="-3" fill="#616573" stroke="#0c1024" stroke-width="4"/>
  <use href="#outline" fill="url(#pcb)" stroke="#070e20" stroke-width="5"/>
@@ -37,7 +38,7 @@
  <use href="#key" x="61" y="149"/><use href="#key" x="339" y="149"/>
  <path d="M26 222L63 199H93V222M307 222V199H337L374 222" fill="#43dec6"/>
  <g font-family="Arial,sans-serif" font-size="19" font-weight="bold" fill="#101b30"><text x="70" y="218">A</text><text x="313" y="218">B</text></g>
- <g transform="translate(140 90)"><use href="#led"/><use href="#lit" x="30"/><use href="#led" x="60"/><use href="#lit" x="90"/><use href="#led" x="120"/>
+ <g class="display" transform="translate(140 90)"><use href="#led"/><use href="#lit" x="30"/><use href="#led" x="60"/><use href="#lit" x="90"/><use href="#led" x="120"/>
  <use href="#row" y="31"/><use href="#row" y="62"/>
  <use href="#led" y="93"/><use href="#lit" x="30" y="93"/><use href="#lit" x="60" y="93"/><use href="#lit" x="90" y="93"/><use href="#led" x="120" y="93"/>
  <use href="#led" y="124"/><use href="#led" x="30" y="124"/><use href="#lit" x="60" y="124"/><use href="#led" x="90" y="124"/><use href="#led" x="120" y="124"/></g>
